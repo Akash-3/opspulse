@@ -1,5 +1,5 @@
 import { Router, type Response } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 import { User, Preference, Session, Activity } from "./models.js";
 import {
