@@ -21,7 +21,13 @@ jobs:
       - run: npm run test:demo
       - run: npm run mongo -- --verify
       - run: npm run build -w client
-      - run: npx playwright install --with-deps chromium
+      - name: Select browser
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "PW_CHANNEL=chrome" >> "$GITHUB_ENV"
+          else
+            npx playwright install chromium --only-shell
+          fi
       - run: npm run e2e
       - name: Start Compose stack and verify health
         run: |
@@ -30,4 +36,5 @@ jobs:
           export DEMO_ENABLED=true
           docker compose --profile demo up --build -d --wait --wait-timeout 180
           curl -fsS http://127.0.0.1:5173/api/v1/health
+          node scripts/compose-smoke.js
           docker compose --profile demo down

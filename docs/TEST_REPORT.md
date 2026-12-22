@@ -17,7 +17,7 @@ The clean archive used an existing MongoDB binary and installed Chrome. npm warn
 ## Evidence
 
 - [Vitest](../server/tests) covers sample math, downtime clipping, CSV quoting and formulas, DNS policy, session primitives, HTTP classification, authentication and CRUD. The integration test verifies a 409 during an active lease, a discarded stale result, one incident after two failures, recovery, 50% sampled uptime, four exports, foreign ID rejection, expiry reclaim and isolation of 168 seeded records.
-- [Playwright](../tests/lifecycle.spec.ts) covers registration, logout, login, creation, threshold edit, slow and failed checks, incident actions, live second tab, recovery, notifications, analytics, download, dark mode, a 390-pixel viewport and Swagger. Extra services are created through authenticated API requests to the same simulator. [Recording](../screenshots/lifecycle.webm).
+- [Playwright](../tests/lifecycle.spec.ts) covers registration, logout, login, creation, threshold edit, slow and failed checks, incident actions, live second tab, recovery, notifications, analytics, download, dark mode, a 390-pixel viewport and Swagger. Extra services are created through authenticated API requests to the same simulator. [Recording](../screenshots/lifecycle.webm) uses a separate fixed-size pass through the same running UI, with a disposable account created through the API and longer pauses during the incident. It focuses on the monitoring lifecycle.
 - The test demonstrates observed behaviour. External third-party HTTP targets, sustained load, forced network reconnects, every browser engine and production deployment were not tested.
 
 ## Defects and reruns
