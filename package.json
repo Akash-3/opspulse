@@ -1,0 +1,1 @@
+{"name":"opspulse","private":true,"type":"module","workspaces":["client","server"],"engines":{"node":">=22.13"},"scripts":{"demo":"node demo-services/index.js","test:demo":"node --test demo-services/demo.test.js","format":"prettier --write ."}}

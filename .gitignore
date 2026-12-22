@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env*
+!.env.example
+coverage/
+*.log
+*.pem
+*.key
+.cache/
+.data/
+playwright-report/
+test-results/
+.vscode/
+*.webm
