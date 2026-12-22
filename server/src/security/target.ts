@@ -51,4 +51,3 @@ export async function pinTarget(
   if (!ipv4) throw new UnsafeTarget();
   return { url, address: ipv4.address };
 }
-
