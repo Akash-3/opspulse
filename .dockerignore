@@ -1,0 +1,11 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.base.json
+!client/
+!client/**
+!server/
+!server/**
+**/node_modules
+**/dist
+**/.env*

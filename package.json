@@ -14,7 +14,9 @@
     "test:demo": "node --test demo-services/demo.test.js",
     "format": "prettier --write .",
     "lint": "eslint .",
-    "mongo": "node scripts/mongo.js"
+    "mongo": "node scripts/mongo.js",
+    "e2e": "playwright test",
+    "build": "npm run build -w server && npm run build -w client"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

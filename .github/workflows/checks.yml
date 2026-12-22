@@ -20,3 +20,14 @@ jobs:
       - run: npm test -w server
       - run: npm run test:demo
       - run: npm run mongo -- --verify
+      - run: npm run build -w client
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - name: Start Compose stack and verify health
+        run: |
+          export JWT_SECRET=$(openssl rand -hex 32)
+          export DEMO_KEY=$(openssl rand -hex 32)
+          export DEMO_ENABLED=true
+          docker compose --profile demo up --build -d --wait --wait-timeout 180
+          curl -fsS http://127.0.0.1:5173/api/v1/health
+          docker compose --profile demo down

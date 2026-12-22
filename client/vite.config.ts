@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwind()],
-  server: {
+  build:{rolldownOptions:{output:{codeSplitting:{groups:[{name:"charts",test:/recharts|victory-vendor|d3-/},{name:"framework",test:/react-dom|react-router/}]}}}}, server: {
     host: "127.0.0.1",
     port: 5173,
     strictPort: true,
@@ -13,3 +13,4 @@ export default defineConfig({
     },
   },
 });
+
