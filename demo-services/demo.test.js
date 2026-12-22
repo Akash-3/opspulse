@@ -38,3 +38,29 @@ test("isolates actual HTTP probes and authenticates scenario changes", async (t)
   }
   assert.equal(await change("unknown"), 404);
 });
+
+test("rejects missing or weak demo keys", () => {
+  for (const value of [undefined, "", "short"])
+    assert.throws(() => createDemo(value), /DEMO_KEY/);
+});
+test(
+  "temporary outage recovers after 30 seconds without another control request",
+  { timeout: 40000 },
+  async (t) => {
+    const key = "d".repeat(32);
+    const server = createDemo(key).listen(0, "127.0.0.1");
+    t.after(() => server.close());
+    await once(server, "listening");
+    const base = "http://127.0.0.1:" + server.address().port;
+    const id = "e".repeat(24);
+    const result = await fetch(base + "/control/" + id + "/temporary", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + key },
+    });
+    assert.equal(result.status, 204);
+    const probe = () => fetch(base + "/probe/" + id, { method: "HEAD" });
+    assert.equal((await probe()).status, 503);
+    await new Promise((resolve) => setTimeout(resolve, 30100));
+    assert.equal((await probe()).status, 200);
+  },
+);
