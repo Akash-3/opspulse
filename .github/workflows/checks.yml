@@ -16,5 +16,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run lint
       - run: npx --no-install tsc -p client
+      - run: npm run build -w server
+      - run: npm test -w server
       - run: npm run test:demo
       - run: npm run mongo -- --verify
