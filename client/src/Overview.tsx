@@ -40,11 +40,13 @@ const tip = {
   color: "var(--ink)",
 };
 export function Trend({
+  recent,
   data,
   field,
   title,
 }: {
   data: Point[];
+  recent?: Metrics["recent"];
   field: "averageMs" | "uptime" | "incidents";
   title: string;
 }) {
@@ -55,17 +57,30 @@ export function Trend({
       : field === "uptime"
         ? "#0eaa80"
         : "#526bdf";
+  const individual =
+    recent && recent.length > 1 && data.filter((p) => p.samples).length === 1;
+  if (individual)
+    data = [...recent]
+      .reverse()
+      .map((c) => ({
+        time: c.createdAt,
+        samples: 1,
+        averageMs: c.ms ?? null,
+        uptime: c.state === "Down" ? 0 : 100,
+      }));
   const rows = data.filter((r) => r[field] != null);
   return (
     <section>
       <div className="between">
         <h2>{title}</h2>
         <small>
-          {data.length <= 49 &&
-          data[1]?.time &&
-          +new Date(data[1].time) - +new Date(data[0]!.time!) === 3600000
-            ? "Hourly"
-            : "Daily"}
+          {individual
+            ? "Latest " + data.length + " checks"
+            : data.length <= 49 &&
+                data[1]?.time &&
+                +new Date(data[1].time) - +new Date(data[0]!.time!) === 3600000
+              ? "Hourly"
+              : "Daily"}
         </small>
       </div>
       {!rows.length ? (
@@ -94,14 +109,17 @@ export function Trend({
                 tickLine={false}
                 minTickGap={32}
                 tickFormatter={(v) =>
-                  new Date(String(v)).toLocaleString(
-                    undefined,
-                    data[1]?.time &&
-                      +new Date(data[1].time) - +new Date(data[0]!.time!) ===
-                        3600000
-                      ? { hour: "2-digit", minute: "2-digit" }
-                      : { month: "short", day: "numeric" },
-                  )
+                  individual
+                    ? new Date(String(v)).toLocaleTimeString()
+                    : new Date(String(v)).toLocaleString(
+                        undefined,
+                        data[1]?.time &&
+                          +new Date(data[1].time) -
+                            +new Date(data[0]!.time!) ===
+                            3600000
+                          ? { hour: "2-digit", minute: "2-digit" }
+                          : { month: "short", day: "numeric" },
+                      )
                 }
               />
               <YAxis
@@ -114,7 +132,11 @@ export function Trend({
               />
               <Tooltip
                 contentStyle={tip}
-                labelFormatter={(v) => new Date(String(v)).toLocaleString()}
+                labelFormatter={(v) =>
+                  individual
+                    ? new Date(String(v)).toLocaleTimeString()
+                    : new Date(String(v)).toLocaleString()
+                }
               />
               <Area
                 type="linear"
@@ -337,7 +359,12 @@ export function Overview({ reports = false }: { reports?: boolean }) {
             ))}
           </div>
           <div className="split">
-            <Trend data={d.trend} title="Response time" field="averageMs" />
+            <Trend
+              recent={d.recent}
+              data={d.trend}
+              title="Response time"
+              field="averageMs"
+            />
             <Distribution states={d.states} />
           </div>
           {!d.samples && !d.states.length && (
@@ -353,7 +380,12 @@ export function Overview({ reports = false }: { reports?: boolean }) {
           {reports && (
             <>
               <div className="pair">
-                <Trend data={d.trend} field="uptime" title="Uptime history" />
+                <Trend
+                  recent={d.recent}
+                  data={d.trend}
+                  field="uptime"
+                  title="Uptime history"
+                />
                 <Trend
                   data={d.trend}
                   field="incidents"

@@ -187,7 +187,12 @@ export function routes(worker: ReturnType<typeof engine>, publish: Publish) {
   r.get("/services/:id/checks", async (req, res) => {
     const { owner, _id } = scope(req, res);
     requireFound(await Service.exists({ owner, _id }));
-    const q = { owner, service: _id, createdAt: range(req.query) };
+    const q = {
+      owner,
+      service: _id,
+      seeded: false,
+      createdAt: range(req.query),
+    };
     list(
       res,
       await Check.find(q, null, paging(req)).sort("-createdAt"),

@@ -16,7 +16,9 @@
     "lint": "eslint .",
     "mongo": "node scripts/mongo.js",
     "e2e": "playwright test",
-    "build": "npm run build -w server && npm run build -w client"
+    "build": "npm run build -w server && npm run build -w client",
+    "seed": "node --env-file=.env server/dist/seed.js",
+    "api": "node --env-file=.env server/dist/index.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

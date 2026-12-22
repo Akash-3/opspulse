@@ -98,7 +98,7 @@ export async function raw(path: string, method = "GET", body?: unknown) {
       .finally(() => (refreshing = undefined));
     if (await refreshing) r = await send();
     else {
-      cache.removeQueries({queryKey:["workspace"]});
+      cache.removeQueries({ queryKey: ["workspace"] });
       cache.setQueryData(["me"], null);
       throw new Error("Session ended");
     }
@@ -198,4 +198,3 @@ export const tone: Record<string, string> = {
   Degraded: "#d78c19",
   Pending: "#a7b1c2",
 };
-

@@ -1,11 +1,18 @@
 services:
   mongo:
     image: mongo:8.0
-    command: ["mongod","--replSet","rs0","--bind_ip_all"]
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
     volumes: ["database:/data/db"]
     networks: [storage]
     healthcheck:
-      test: ["CMD","mongosh","--quiet","--eval","try {if (!rs.status().myState || rs.status().myState!==1) quit(1)} catch(e) {rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]});quit(1)}"]
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--eval",
+          "try {if (!rs.status().myState || rs.status().myState!==1) quit(1)} catch(e) {rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]});quit(1)}",
+        ]
       interval: 5s
       retries: 25
   demo:
@@ -20,8 +27,8 @@ services:
       context: .
       dockerfile: server/Dockerfile
     depends_on:
-      mongo: {condition: service_healthy}
-    networks: [default,storage,simulation]
+      mongo: { condition: service_healthy }
+    networks: [default, storage, simulation]
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       MONGODB_URI: mongodb://mongo:27017/opspulse?replicaSet=rs0
@@ -31,7 +38,13 @@ services:
       DEMO_CONTAINER: "true"
       DEMO_KEY: ${DEMO_KEY:-}
     healthcheck:
-      test: ["CMD","node","-e","fetch('http://127.0.0.1:4000/api/v1/health').then(r=>process.exit(r.ok?0:1))"]
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4000/api/v1/health').then(r=>process.exit(r.ok?0:1))",
+        ]
       interval: 5s
       retries: 20
   client:
@@ -40,13 +53,13 @@ services:
       dockerfile: client/Dockerfile
     ports: ["127.0.0.1:5173:80"]
     depends_on:
-      server: {condition: service_healthy}
+      server: { condition: service_healthy }
     healthcheck:
-      test: ["CMD","wget","-qO-","http://127.0.0.1/api/v1/health"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/api/v1/health"]
       interval: 5s
       retries: 12
 volumes:
   database:
 networks:
-  storage: {internal: true}
-  simulation: {internal: true}
+  storage: { internal: true }
+  simulation: { internal: true }

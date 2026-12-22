@@ -438,8 +438,18 @@ export function Details() {
         </small>
       </section>
       <div className="pair">
-        <Trend title="Response time" field="averageMs" data={metrics.trend} />
-        <Trend title="Uptime history" field="uptime" data={metrics.trend} />
+        <Trend
+          title="Response time"
+          field="averageMs"
+          recent={metrics.recent}
+          data={metrics.trend}
+        />
+        <Trend
+          title="Uptime history"
+          field="uptime"
+          recent={metrics.recent}
+          data={metrics.trend}
+        />
       </div>
       <section>
         <h2>Configuration</h2>

@@ -159,6 +159,14 @@ it("isolates ownership and persists real outage, repeated failures and recovery"
   ctx.worker.start();
   await new Promise((resolve) => setTimeout(resolve, 2000));
   expect((await Service.findById(s._id))?.state).toBe("Degraded");
+  const { seed } = await import("../src/seed.js");
+  expect(await seed("0@example.org")).toBe(168);
+  expect(await seed("0@example.org")).toBe(0);
+  expect(
+    (await a.get(api + "/analytics?source=seed")).body.data.samples,
+  ).toBeGreaterThan(20);
+  expect((await a.get(api + "/analytics")).body.data.samples).toBe(5);
+  expect((await a.get(checks)).body.total).toBe(5);
   await a.delete(url).expect(200);
   await a.get(url).expect(404);
 }, 20000);

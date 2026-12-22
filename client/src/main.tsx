@@ -136,7 +136,7 @@ function Login({ signup = false }: { signup?: boolean }) {
               "POST",
               data,
             );
-            cache.removeQueries({queryKey:["workspace"]});
+            cache.removeQueries({ queryKey: ["workspace"] });
             cache.setQueryData(["me"], user.data);
           } catch (e) {
             setError((e as Error).message);
@@ -215,7 +215,7 @@ function Workspace({ user }: { user: User }) {
   const logout = async () => {
     await api("/auth/logout", "POST");
     await cache.cancelQueries();
-    cache.removeQueries({queryKey:["workspace"]});
+    cache.removeQueries({ queryKey: ["workspace"] });
     cache.setQueryData(["me"], null);
     navigate("/login");
   };
@@ -362,7 +362,7 @@ function Notices() {
     function show(e: Event) {
       set((e as CustomEvent).detail);
       clearTimeout(timer);
-      timer = window.setTimeout(() => set(""), 3600);
+      timer = window.setTimeout(() => set(""), 2000);
     }
     window.addEventListener("notice", show);
     return () => window.removeEventListener("notice", show);
@@ -383,4 +383,3 @@ createRoot(document.getElementById("root")!).render(
     </QueryClientProvider>
   </BrowserRouter>,
 );
-
