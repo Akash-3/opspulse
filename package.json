@@ -1,1 +1,32 @@
-{"name":"opspulse","private":true,"type":"module","workspaces":["client","server"],"engines":{"node":">=22.13"},"scripts":{"demo":"node demo-services/index.js","test:demo":"node --test demo-services/demo.test.js","format":"prettier --write ."}}
+{
+  "name": "opspulse",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "demo": "node --env-file-if-exists=.env demo-services/index.js",
+    "test:demo": "node --test demo-services/demo.test.js",
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "mongo": "node scripts/mongo.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "mongodb-memory-server-core": "^12.1.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
+  }
+}
